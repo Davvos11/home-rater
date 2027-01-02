@@ -1,10 +1,10 @@
-FROM rust@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f as builder
+FROM rust@sha256:6b610a3d7898d4531aee71ec90b7ac072f128c323e5719af8ff8a97fd1fbe663 as builder
 
 WORKDIR /usr/src
 COPY . .
 RUN cargo build --release
 
-FROM rust:slim@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e as runner
+FROM rust:slim@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 as runner
 WORKDIR /usr/src/app
 COPY --from=builder /usr/src/target/release/home-rater ./
 
